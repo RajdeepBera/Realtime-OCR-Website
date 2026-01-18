@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OCR Website</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>OCR Web Application</h1>
+
+<!-- Image OCR -->
+<h2>Image to Text</h2>
+<form action="/image" method="post" enctype="multipart/form-data">
+    <input type="file" name="image" required>
+    <button type="submit">Extract Text</button>
+</form>
+
+<!-- Video OCR -->
+<h2>Video to Text</h2>
+<form action="/video" method="post" enctype="multipart/form-data">
+    <input type="file" name="video" required>
+    <button type="submit">Extract Text</button>
+</form>
+
+<!-- Webcam OCR -->
+<h2>Live Camera OCR</h2>
+<form action="/webcam" method="post">
+    <button type="submit">Start Live Camera</button>
+</form>
+
+{% if result %}
+<h2>Extracted Text</h2>
+<pre>{{ result }}</pre>
+{% endif %}
+
+</body>
+</html>
